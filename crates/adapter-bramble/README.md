@@ -3,12 +3,12 @@
 Patcher Bahasa Indonesia untuk **Bramble: The Mountain King** (Windows).
 
 ## Isi Paket
-- `Bramble_TMK_Indonesian_Patcher.exe`
+- `bramble_Indonesian_Patcher.exe`
 - `README.md`
 
 ## Cara Pasang
 1. Ekstrak file `.zip` ini.
-2. Buka `Bramble_TMK_Indonesian_Patcher.exe`.
+2. Buka `bramble_Indonesian_Patcher.exe`.
 3. Pilih folder game **Bramble: The Mountain King**.
 4. Klik **Pasang Patch**, tunggu sampai selesai.
 5. Mainkan game dengan bahasa **English** (teks otomatis menjadi Bahasa Indonesia).
