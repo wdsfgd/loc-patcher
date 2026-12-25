@@ -1,0 +1,21 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/patcher-core",
+    "crates/adapter-absolum",
+    "crates/adapter-bramble",
+    "crates/adapter-cult-of-the-lamb",
+    "crates/adapter-unravel-two",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

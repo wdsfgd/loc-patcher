@@ -1,0 +1,33 @@
+name: Translation Fix
+description: Suggest a typo fix or more natural Indonesian phrasing
+labels: [translation]
+body:
+  - type: dropdown
+    id: game
+    attributes:
+      label: Game
+      options:
+        - Absolum
+        - Bramble: The Mountain King
+        - Cult of the Lamb
+        - Unravel Two
+    validations:
+      required: true
+  - type: textarea
+    id: original
+    attributes:
+      label: Current Text
+      description: Quote the line currently shown in-game.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested Improvement
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context (optional)
+      description: Where does this text appear (menu, subtitle, tutorial, chapter)?

@@ -1,0 +1,41 @@
+name: Bug Report
+description: Report a bug in a game patcher
+labels: [bug]
+body:
+  - type: dropdown
+    id: game
+    attributes:
+      label: Game
+      options:
+        - Absolum
+        - Bramble: The Mountain King
+        - Cult of the Lamb
+        - Unravel Two
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - Windows 11
+        - Windows 10
+        - Linux (Wine / Proton)
+        - Linux (Native)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Patcher Version
+      placeholder: e.g. 1.0.0
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Include any error message shown in the patcher status box or game.
+    validations:
+      required: true

@@ -1,0 +1,19 @@
+# Build artifacts
+/target/
+**/target/
+dist/
+*.zip
+*.tar.gz
+*.sha256
+
+# Local editor & OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Local custom translation exports / backups
+*.bak
+*_id.json

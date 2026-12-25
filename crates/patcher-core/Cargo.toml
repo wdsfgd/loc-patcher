@@ -1,0 +1,14 @@
+[package]
+name = "patcher-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+slint = { version = "1.19.1", default-features = false, features = ["compat-1-2", "backend-winit", "renderer-software", "std"] }
+rfd = { version = "0.18.0", default-features = false, features = ["xdg-portal"] }
+flate2 = "1.1.11"
+image = { version = "0.25.10", default-features = false, features = ["jpeg"] }
+
+[build-dependencies]
+slint-build = "1.19.1"

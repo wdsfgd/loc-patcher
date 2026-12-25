@@ -1,0 +1,278 @@
+import { VerticalBox, HorizontalBox, LineEdit, Button, ProgressIndicator } from "std-widgets.slint";
+
+export component PatcherWindow inherits Window {
+    title: root.app-title;
+    preferred-width: root.has-cover ? 820px : 560px;
+    preferred-height: 360px;
+    background: #14161c;
+
+    in property <string> app-title: "Localization Patcher";
+    in property <string> subtitle-text: "Standalone Localization Installer";
+    in property <string> folder-label: "Game Folder";
+    in-out property <string> game-path: "";
+    in property <string> browse-label: "Browse";
+    in property <string> install-label: "Install Translation";
+    in property <string> edit-label: "Edit Translation";
+    in property <string> restore-label: "Restore Original";
+    in property <string> about-label: "About";
+    in property <string> about-title: "About";
+    in property <string> about-body: "";
+    in property <string> close-label: "Close";
+    in-out property <bool> show-about: false;
+    in property <string> status-label: "Status";
+    in property <string> status-text: "Ready.";
+    in property <bool> is-error: false;
+    in property <bool> is-busy: false;
+    in property <bool> has-cover: false;
+    in property <image> cover-image;
+    in-out property <int> lang-index: 1; // 0 = EN, 1 = ID (default), 2 = ZH-CN
+
+    callback browse-clicked();
+    callback install-clicked();
+    callback edit-clicked();
+    callback restore-clicked();
+    callback language-selected(int);
+
+    HorizontalBox {
+        padding: 18px;
+        spacing: 16px;
+
+        if root.has-cover : Rectangle {
+            min-width: 160px;
+            preferred-width: 224px;
+            max-width: 280px;
+            horizontal-stretch: 0;
+            border-radius: 10px;
+            clip: true;
+            background: #0d0f13;
+            border-width: 1px;
+            border-color: #2b3140;
+
+            Image {
+                source: root.cover-image;
+                width: 100%;
+                height: 100%;
+                image-fit: cover;
+            }
+        }
+
+        VerticalBox {
+            padding: 0px;
+            spacing: 12px;
+            horizontal-stretch: 1;
+
+            // Top bar: Title + Language Switcher
+            HorizontalBox {
+                padding: 0px;
+                spacing: 8px;
+                alignment: space-between;
+
+                VerticalLayout {
+                    spacing: 2px;
+                    horizontal-stretch: 1;
+                    min-width: 0px;
+                    Text {
+                        text: root.app-title;
+                        color: #f3f4f6;
+                        font-size: 17px;
+                        font-weight: 700;
+                        overflow: elide;
+                    }
+                    Text {
+                        text: root.subtitle-text;
+                        color: #9ca3af;
+                        font-size: 12px;
+                        overflow: elide;
+                    }
+                }
+
+                HorizontalBox {
+                    padding: 0px;
+                    spacing: 4px;
+                    alignment: end;
+                    horizontal-stretch: 0;
+
+                    for lang[idx] in ["EN", "ID", "中文"] : Rectangle {
+                        width: 40px;
+                        height: 28px;
+                        border-radius: 6px;
+                        background: root.lang-index == idx ? #3b82f6 : #232733;
+                        border-width: 1px;
+                        border-color: root.lang-index == idx ? #60a5fa : #323746;
+
+                        Text {
+                            text: lang;
+                            color: root.lang-index == idx ? #ffffff : #d1d5db;
+                            font-size: 12px;
+                            font-weight: 600;
+                            horizontal-alignment: center;
+                            vertical-alignment: center;
+                        }
+
+                        TouchArea {
+                            clicked => {
+                                root.lang-index = idx;
+                                root.language-selected(idx);
+                            }
+                        }
+                    }
+
+                    Rectangle {
+                        width: 64px;
+                        height: 28px;
+                        border-radius: 6px;
+                        background: #232733;
+                        border-width: 1px;
+                        border-color: #323746;
+
+                        Text {
+                            text: root.about-label;
+                            color: #d1d5db;
+                            font-size: 12px;
+                            font-weight: 600;
+                            horizontal-alignment: center;
+                            vertical-alignment: center;
+                        }
+
+                        TouchArea {
+                            clicked => {
+                                root.show-about = true;
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Game folder selector
+            VerticalLayout {
+                spacing: 6px;
+                Text {
+                    text: root.folder-label;
+                    color: #d1d5db;
+                    font-size: 12px;
+                    font-weight: 600;
+                }
+                HorizontalBox {
+                    padding: 0px;
+                    spacing: 8px;
+                    LineEdit {
+                        text <=> root.game-path;
+                        placeholder-text: "/path/to/game";
+                        enabled: !root.is-busy;
+                        horizontal-stretch: 1;
+                    }
+                    Button {
+                        text: root.browse-label;
+                        enabled: !root.is-busy;
+                        clicked => { root.browse-clicked(); }
+                    }
+                }
+            }
+
+            // Action buttons
+            HorizontalBox {
+                padding: 0px;
+                spacing: 8px;
+
+                Button {
+                    text: root.install-label;
+                    primary: true;
+                    enabled: !root.is-busy;
+                    horizontal-stretch: 1;
+                    height: 38px;
+                    clicked => { root.install-clicked(); }
+                }
+                Button {
+                    text: root.edit-label;
+                    enabled: !root.is-busy;
+                    horizontal-stretch: 1;
+                    height: 38px;
+                    clicked => { root.edit-clicked(); }
+                }
+                Button {
+                    text: root.restore-label;
+                    enabled: !root.is-busy;
+                    horizontal-stretch: 1;
+                    height: 38px;
+                    clicked => { root.restore-clicked(); }
+                }
+            }
+
+            if root.is-busy : ProgressIndicator {
+                indeterminate: true;
+                height: 6px;
+            }
+
+            // Status box
+            Rectangle {
+                vertical-stretch: 1;
+                border-radius: 8px;
+                background: #0d0f13;
+                border-width: 1px;
+                border-color: root.is-error ? #7f1d1d : #262b36;
+
+                VerticalLayout {
+                    padding: 12px;
+                    spacing: 4px;
+                    Text {
+                        text: root.status-label;
+                        color: root.is-error ? #fca5a5 : #9ca3af;
+                        font-size: 11px;
+                        font-weight: 600;
+                    }
+                    Text {
+                        text: root.status-text;
+                        color: root.is-error ? #fecaca : #e5e7eb;
+                        font-size: 13px;
+                        wrap: word-wrap;
+                    }
+                }
+            }
+        }
+    }
+
+    if root.show-about : Rectangle {
+        width: 100%;
+        height: 100%;
+        background: #000000aa;
+
+        TouchArea {}
+
+        Rectangle {
+            width: min(380px, parent.width - 36px);
+            height: min(about-box.preferred-height, parent.height - 36px);
+            border-radius: 12px;
+            background: #1b1e26;
+            border-width: 1px;
+            border-color: #3b82f6;
+
+            about-box := VerticalBox {
+                padding: 18px;
+                spacing: 10px;
+
+                Text {
+                    text: root.about-title;
+                    color: #f3f4f6;
+                    font-size: 16px;
+                    font-weight: 700;
+                }
+                Text {
+                    text: root.about-body;
+                    color: #d1d5db;
+                    font-size: 13px;
+                    wrap: word-wrap;
+                    vertical-stretch: 1;
+                }
+                HorizontalBox {
+                    padding: 0px;
+                    alignment: end;
+                    Button {
+                        text: root.close-label;
+                        primary: true;
+                        clicked => { root.show-about = false; }
+                    }
+                }
+            }
+        }
+    }
+}
